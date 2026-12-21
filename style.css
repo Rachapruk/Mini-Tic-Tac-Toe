@@ -1,116 +1,121 @@
-.block {
-    background-color: black;
-    border-radius: 30px;
-    width: 100px;
-    height: 100px;
+body {
+    margin: 0;
+    padding: 16px;
+    background-color: antiquewhite;
+    font-family: "Times New Roman", serif;
     text-align: center;
 }
 
-.block p {
-    font-size: 60px;
-    padding-top: 14%;
+h1 {
+    font-size: 70px;
+    margin: 24px 0;
+}
+
+/* ---- Board ---- */
+
+#board {
+    --cell-size: 100px;
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell-size));
+    gap: 20px;
+    justify-content: center;
+}
+
+.cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    border: none;
+    border-radius: 30px;
+    background-color: black;
     color: white;
+    font: inherit;
+    font-size: 60px;
+    cursor: pointer;
 }
 
-#row1 {
-    position: absolute;
-    margin-left: -280px;
+.cell:hover:not(:disabled) {
+    background-color: #3f4041;
 }
 
-#row2 {
-    position: absolute;
+.cell:disabled {
+    cursor: default;
+    color: white; /* browsers grey out disabled buttons by default */
 }
 
-#row3 {
-    position: absolute;
-    margin-left: 280px;
+.cell.winning {
+    background-color: #2e7d32;
+}
+
+.cell:focus-visible,
+.btn:focus-visible {
+    outline: 4px solid #1e88e5;
+    outline-offset: 3px;
 }
 
 #turn-display {
-    text-align: center;
-    padding-top: 530px;
     font-size: 50px;
+    margin: 32px 0 16px;
+}
+
+/* ---- Buttons ---- */
+
+.music-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.for-btn {
+    display: flex;
+    justify-content: center;
+}
+
+.btn {
+    width: 130px;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    background: black;
+    color: white;
+    font: inherit;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #3f4041;
 }
 
 #restart-btn {
     width: 140px;
     height: 60px;
     font-size: 22px;
-    visibility: hidden;
 }
 
-#center {
-    display: flex;
-    justify-content: center;
-}
+/* ---- Phones ---- */
 
-body {
-    background-color: antiquewhite;
-}
-
-h1 {
-    text-align: center;
-    font-size: 70px;
-}
-
-button {
-    height: 30px;
-}
-
-#bgm {
-    visibility: hidden;
-}
-button.btn:hover {
-    background-color: #3f4041;
-}
-button.btn {
-    width: 130px;
-    height: 50px;
-    color: white;
-    background: black;
-    font-size: 19px;
-    border-radius: 10px;
-}
-.for-btn {
-    display: flex;
-    justify-content: center;
-}
-
-
-@media screen and (max-width:480px){
-    button.btn {
-        width: 100px;
-        height: 40px;
-        font-size: 15px;
-    }    
+@media screen and (max-width: 480px) {
     h1 {
         font-size: 50px;
     }
-    #row1 {
-        margin-left: -230px;
 
+    #board {
+        --cell-size: 90px;
+        gap: 12px;
     }
-    #row3 {
-        margin-left: 230px;
+
+    #turn-display {
+        font-size: 36px;
     }
-    .block {
-        width: 90px;
-        height: 90px;
-        margin: -40px 0px 0px 0px;
+
+    .btn {
+        width: 100px;
+        height: 40px;
+        font-size: 15px;
     }
-    #turn-display{
-        font-size: 45px;
-        padding-top: 305px;
-    }
+
     #restart-btn {
-        margin-top: -25px;
         width: 125px;
         height: 50px;
         font-size: 20px;
     }
-    #center{
-        margin-top: -21px;
-    }
-
-
 }

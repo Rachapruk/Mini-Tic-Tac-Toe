@@ -1,300 +1,101 @@
-//test git pull
-//select id from all the blocks
-const block11 = document.getElementById("block11");
-const block12 = document.getElementById("block12");
-const block13 = document.getElementById("block13");
-const block21 = document.getElementById("block21");
-const block22 = document.getElementById("block22");
-const block23 = document.getElementById("block23");
-const block31 = document.getElementById("block31");
-const block32 = document.getElementById("block32");
-const block33 = document.getElementById("block33");
+// Board cells are numbered 0-8, left to right, top to bottom:
+//   0 | 1 | 2
+//   3 | 4 | 5
+//   6 | 7 | 8
+const WIN_LINES = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+    [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+    [0, 4, 8], [2, 4, 6],            // diagonals
+];
 
-//select id from text in the blocks
-const count11 = document.getElementById("count11");
-const count12 = document.getElementById("count12");
-const count13 = document.getElementById("count13");
-const count21 = document.getElementById("count21");
-const count22 = document.getElementById("count22");
-const count23 = document.getElementById("count23");
-const count31 = document.getElementById("count31");
-const count32 = document.getElementById("count32");
-const count33 = document.getElementById("count33");
+const cells = document.querySelectorAll(".cell");
+const statusText = document.getElementById("turn-display");
+const restartBtn = document.getElementById("restart-btn");
 
-//select id from something, I dont remember
-const turn = document.getElementById("turn-display");
-const restart = document.getElementById("restart-btn");
-const select = document.getElementById("select");
-const win = document.getElementById("win");
-const bgm = document.getElementById("bgm");
-const draw = document.getElementById("draw");
+const sounds = {
+    bgm: document.getElementById("bgm"),
+    select: document.getElementById("select"),
+    win: document.getElementById("win"),
+    draw: document.getElementById("draw"),
+};
+sounds.bgm.volume = 0.1;
+sounds.select.volume = 0.2;
+sounds.win.volume = 0.2;
+sounds.draw.volume = 0.3;
 
-let x = 1; //use to define whose turn is it rn. X or O using % operator
-let y = 0; //counter to draw. If y == 9 then it's draw
-let choice = ["O", "X"];
+let board;         // array of 9: "O", "X" or null
+let currentPlayer; // "O" or "X"
+let gameOver;
 
-//click to put O or X on the blocks
-block11.addEventListener("click", upCount11);
-block12.addEventListener("click", upCount12);
-block13.addEventListener("click", upCount13);
-block21.addEventListener("click", upCount21);
-block22.addEventListener("click", upCount22);
-block23.addEventListener("click", upCount23);
-block31.addEventListener("click", upCount31);
-block32.addEventListener("click", upCount32);
-block33.addEventListener("click", upCount33);
-
-//to play bgm music when restart the game
-restart.addEventListener("click", autoBgm());
-
-//setting all the volumes
-bgm.volume = 0.1;
-select.volume = 0.2;
-win.volume = 0.2;
-draw.volume = 0.3;
-
-function upCount11() {
-    select.play();
-    if (x % 2 != 0) {
-        count11.innerText = choice[0];
-        turn.innerText = "Player 'X' turn";
-    }
-    else {
-        count11.innerText = choice[1];
-        turn.innerText = "Player 'O' turn";
-    }
-    x += 1;
-    y += 1;
-    block11.style.pointerEvents = "none";
-    checkWin();
-}
-function upCount12() {
-    select.play();
-    if (x % 2 != 0) {
-        count12.innerText = choice[0];
-        turn.innerText = "Player 'X' turn";
-    }
-    else {
-        count12.innerText = choice[1];
-        turn.innerText = "Player 'O' turn";
-    }
-    x += 1;
-    y += 1;
-    block12.style.pointerEvents = "none";
-    checkWin();
-}
-function upCount13() {
-    select.play();
-    if (x % 2 != 0) {
-        count13.innerText = choice[0];
-        turn.innerText = "Player 'X' turn";
-    }
-    else {
-        count13.innerText = choice[1];
-        turn.innerText = "Player 'O' turn";
-    }
-    x += 1;
-    y += 1;
-    block13.style.pointerEvents = "none";
-    checkWin();
-}
-function upCount21() {
-    select.play();
-    if (x % 2 != 0) {
-        count21.innerText = choice[0];
-        turn.innerText = "Player 'X' turn";
-    }
-    else {
-        count21.innerText = choice[1];
-        turn.innerText = "Player 'O' turn";
-    }
-    x += 1;
-    y += 1;
-    block21.style.pointerEvents = "none";
-    checkWin();
-}
-function upCount22() {
-    select.play();
-    if (x % 2 != 0) {
-        count22.innerText = choice[0];
-        turn.innerText = "Player 'X' turn";
-    }
-    else {
-        count22.innerText = choice[1];
-        turn.innerText = "Player 'O' turn";
-    }
-    x += 1;
-    y += 1;
-    block22.style.pointerEvents = "none";
-    checkWin();
-}
-function upCount23() {
-    select.play();
-    if (x % 2 != 0) {
-        count23.innerText = choice[0];
-        turn.innerText = "Player 'X' turn";
-    }
-    else {
-        count23.innerText = choice[1];
-        turn.innerText = "Player 'O' turn";
-    }
-    x += 1;
-    y += 1;
-    block23.style.pointerEvents = "none";
-    checkWin();
-}
-function upCount31() {
-    select.play();
-    if (x % 2 != 0) {
-        count31.innerText = choice[0];
-        turn.innerText = "Player 'X' turn";
-    }
-    else {
-        count31.innerText = choice[1];
-        turn.innerText = "Player 'O' turn";
-    }
-    x += 1;
-    y += 1;
-    block31.style.pointerEvents = "none";
-    checkWin();
-}
-function upCount32() {
-    select.play();
-    if (x % 2 != 0) {
-        count32.innerText = choice[0];
-        turn.innerText = "Player 'X' turn";
-    }
-    else {
-        count32.innerText = choice[1];
-        turn.innerText = "Player 'O' turn";
-    }
-    x += 1;
-    y += 1;
-    block32.style.pointerEvents = "none";
-    checkWin();
-}
-function upCount33() {
-    select.play();
-    if (x % 2 != 0) {
-        count33.innerText = choice[0];
-        turn.innerText = "Player 'X' turn";
-    }
-    else {
-        count33.innerText = choice[1];
-        turn.innerText = "Player 'O' turn";
-    }
-    x += 1;
-    y += 1;
-    block33.style.pointerEvents = "none";
-    checkWin();
+function startGame() {
+    board = Array(9).fill(null);
+    currentPlayer = "O";
+    gameOver = false;
+    cells.forEach((cell, i) => {
+        cell.textContent = "";
+        cell.disabled = false;
+        cell.classList.remove("winning");
+        cell.setAttribute("aria-label", cellLabel(i, "empty"));
+    });
+    statusText.textContent = `Player '${currentPlayer}' turn`;
+    restartBtn.hidden = true;
 }
 
-function checkWin() {
-    //check O winner
-    if (count11.innerText == choice[0] & count12.innerText == choice[0] & count13.innerText == choice[0]) {
-        playerOwin();
-    }
-    else if (count21.innerText == choice[0] & count22.innerText == choice[0] & count23.innerText == choice[0]) {
-        playerOwin();
-    }
-    else if (count31.innerText == choice[0] & count32.innerText == choice[0] & count33.innerText == choice[0]) {
-        playerOwin();
-    }
-    else if (count11.innerText == choice[0] & count21.innerText == choice[0] & count31.innerText == choice[0]) {
-        playerOwin();
-    }
-    else if (count12.innerText == choice[0] & count22.innerText == choice[0] & count32.innerText == choice[0]) {
-        playerOwin();
-    }
-    else if (count13.innerText == choice[0] & count23.innerText == choice[0] & count33.innerText == choice[0]) {
-        playerOwin();
-    }
-    else if (count13.innerText == choice[0] & count22.innerText == choice[0] & count31.innerText == choice[0]) {
-        playerOwin();
-    }
-    else if (count11.innerText == choice[0] & count22.innerText == choice[0] & count33.innerText == choice[0]) {
-        playerOwin();
-    }
+function handleCellClick(event) {
+    const index = Number(event.currentTarget.dataset.index);
+    if (gameOver || board[index]) return;
 
-    //check X winner
-    else if (count11.innerText == choice[1] & count12.innerText == choice[1] & count13.innerText == choice[1]) {
-        playerXwin()
-    }
-    else if (count21.innerText == choice[1] & count22.innerText == choice[1] & count23.innerText == choice[1]) {
-        playerXwin()
-    }
-    else if (count31.innerText == choice[1] & count32.innerText == choice[1] & count33.innerText == choice[1]) {
-        playerXwin()
-    }
-    else if (count11.innerText == choice[1] & count21.innerText == choice[1] & count31.innerText == choice[1]) {
-        playerXwin()
-    }
-    else if (count12.innerText == choice[1] & count22.innerText == choice[1] & count32.innerText == choice[1]) {
-        playerXwin()
-    }
-    else if (count13.innerText == choice[1] & count23.innerText == choice[1] & count33.innerText == choice[1]) {
-        playerXwin()
-    }
-    else if (count13.innerText == choice[1] & count22.innerText == choice[1] & count31.innerText == choice[1]) {
-        playerXwin()
-    }
-    else if (count11.innerText == choice[1] & count22.innerText == choice[1] & count33.innerText == choice[1]) {
-        playerXwin()
-    }
-    else if (y == 9) {
-        turn.innerText = ".......Draw......."
-        restart.style.visibility = "visible";
-        block11.style.pointerEvents = "none";
-        block12.style.pointerEvents = "none";
-        block13.style.pointerEvents = "none";
-        block21.style.pointerEvents = "none";
-        block22.style.pointerEvents = "none";
-        block23.style.pointerEvents = "none";
-        block31.style.pointerEvents = "none";
-        block32.style.pointerEvents = "none";
-        block33.style.pointerEvents = "none";
-        bgm.pause();
-        draw.play();
+    playSound(sounds.select);
+    board[index] = currentPlayer;
+    cells[index].textContent = currentPlayer;
+    cells[index].disabled = true;
+    cells[index].setAttribute("aria-label", cellLabel(index, currentPlayer));
+
+    const winningLine = findWinningLine();
+    if (winningLine) {
+        winningLine.forEach((i) => cells[i].classList.add("winning"));
+        endGame(`Player '${currentPlayer}' win!!`, sounds.win);
+    } else if (board.every(Boolean)) {
+        endGame(".......Draw.......", sounds.draw);
+    } else {
+        currentPlayer = currentPlayer === "O" ? "X" : "O";
+        statusText.textContent = `Player '${currentPlayer}' turn`;
     }
 }
 
-function playerOwin(){
-    turn.innerText = "Player 'O' win!!"
-    restart.style.visibility = "visible";
-    block11.style.pointerEvents = "none";
-    block12.style.pointerEvents = "none";
-    block13.style.pointerEvents = "none";
-    block21.style.pointerEvents = "none";
-    block22.style.pointerEvents = "none";
-    block23.style.pointerEvents = "none";
-    block31.style.pointerEvents = "none";
-    block32.style.pointerEvents = "none";
-    block33.style.pointerEvents = "none";
-    win.play();
-    bgm.pause();
+// e.g. "Row 2, column 3: X" — read out by screen readers.
+function cellLabel(index, value) {
+    return `Row ${Math.floor(index / 3) + 1}, column ${(index % 3) + 1}: ${value}`;
 }
 
-function playerXwin(){
-    turn.innerText = "Player 'X' win!!"
-    restart.style.visibility = "visible";
-    block11.style.pointerEvents = "none";
-    block12.style.pointerEvents = "none";
-    block13.style.pointerEvents = "none";
-    block21.style.pointerEvents = "none";
-    block22.style.pointerEvents = "none";
-    block23.style.pointerEvents = "none";
-    block31.style.pointerEvents = "none";
-    block32.style.pointerEvents = "none";
-    block33.style.pointerEvents = "none";
-    win.play();
-    bgm.pause();
+function findWinningLine() {
+    return WIN_LINES.find(
+        ([a, b, c]) => board[a] && board[a] === board[b] && board[a] === board[c]
+    );
 }
 
-function autoBgm() {
-    bgm.play();
+function endGame(message, sound) {
+    gameOver = true;
+    statusText.textContent = message;
+    cells.forEach((cell) => (cell.disabled = true));
+    restartBtn.hidden = false;
+    sounds.bgm.pause();
+    playSound(sound);
 }
 
-function muteBgm() {
-    bgm.pause();
+// Browsers can refuse to play audio (e.g. before the user has clicked);
+// catch that so it doesn't show up as an error in the console.
+function playSound(audio) {
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
 }
 
+cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
+restartBtn.addEventListener("click", () => {
+    startGame();
+    playSound(sounds.bgm);
+});
+document.getElementById("play-bgm").addEventListener("click", () => sounds.bgm.play());
+document.getElementById("pause-bgm").addEventListener("click", () => sounds.bgm.pause());
+
+startGame();
