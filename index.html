@@ -3,61 +3,43 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
     <title>TIC TAC TOE</title>
     <link rel="icon" href="pic/icon.png">
-
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <audio src="bgm,sound/draw.mp3" id="draw"></audio>
     <audio src="bgm,sound/WetHand.mp3" id="bgm"></audio>
     <audio src="bgm,sound/select.mp3" id="select"></audio>
     <audio src="bgm,sound/marioWin.mp3" id="win"></audio>
-    <button class="btn" onclick="autoBgm()">Play BGM</button>
-    <button class="btn" onclick="muteBgm()">Pause BGM</button>
+    <audio src="bgm,sound/draw.mp3" id="draw"></audio>
+
+    <div class="music-controls">
+        <button class="btn" id="play-bgm">Play BGM</button>
+        <button class="btn" id="pause-bgm">Pause BGM</button>
+    </div>
+
     <h1>TIC TAC TOE</h1>
-    <div id="center">
-        <div id="row1">
-            <div id="block11" class="block">
-                <p id="count11"></p>
-            </div>
-            <div id="block21" class="block">
-                <p id="count21"></p>
-            </div>
-            <div id="block31" class="block">
-                <p id="count31"></p>
-            </div>
-        </div>
-        <div id="row2">
-            <div id="block12" class="block">
-                <p id="count12"></p>
-            </div>
-            <div id="block22" class="block">
-                <p id="count22"></p>
-            </div>
-            <div id="block32" class="block">
-                <p id="count32"></p>
-            </div>
-        </div>
-        <div id="row3">
-            <div id="block13" class="block">
-                <p id="count13"></p>
-            </div>
-            <div id="block23" class="block">
-                <p id="count23"></p>
-            </div>
-            <div id="block33" class="block">
-                <p id="count33"></p>
-            </div>
-        </div>
+
+    <div id="board" role="group" aria-label="Tic tac toe board">
+        <button class="cell" data-index="0"></button>
+        <button class="cell" data-index="1"></button>
+        <button class="cell" data-index="2"></button>
+        <button class="cell" data-index="3"></button>
+        <button class="cell" data-index="4"></button>
+        <button class="cell" data-index="5"></button>
+        <button class="cell" data-index="6"></button>
+        <button class="cell" data-index="7"></button>
+        <button class="cell" data-index="8"></button>
     </div>
-    <div><p id="turn-display">Player 'O' turn</p></div>
+
+    <p id="turn-display" aria-live="polite"></p>
+
     <div class="for-btn">
-    <button class="btn "id="restart-btn" onclick="location.reload()">New game</button>
+        <button class="btn" id="restart-btn" hidden>New game</button>
     </div>
+
     <script src="app.js"></script>
 </body>
 
